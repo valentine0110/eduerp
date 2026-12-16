@@ -1,4 +1,4 @@
-# SchoolERP v1
+# eduerp
 
 SchoolERP is a browser-based school management system for administrators, teachers and parents. Each school has a separate Supabase project and frontend deployment. The provider creates the school and its first administrator. Administrators invite staff and link parents to student records.
 
