@@ -1,0 +1,303 @@
+[
+  {
+    "module_key": "dashboard",
+    "name": "Dashboard",
+    "description": "School overview and analytics",
+    "icon": "LayoutDashboard",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 1
+  },
+  {
+    "module_key": "students",
+    "name": "Students",
+    "description": "Student records and profiles",
+    "icon": "Users",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 2
+  },
+  {
+    "module_key": "teachers",
+    "name": "Teachers",
+    "description": "Teacher profiles and assignments",
+    "icon": "GraduationCap",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 3
+  },
+  {
+    "module_key": "classes",
+    "name": "Classes",
+    "description": "Class management",
+    "icon": "School",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 4
+  },
+  {
+    "module_key": "sections",
+    "name": "Sections",
+    "description": "Section management",
+    "icon": "LayoutGrid",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 5
+  },
+  {
+    "module_key": "subjects",
+    "name": "Subjects",
+    "description": "Subject configuration",
+    "icon": "BookOpen",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 6
+  },
+  {
+    "module_key": "academic_years",
+    "name": "Academic Years",
+    "description": "Academic year management",
+    "icon": "Calendar",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 7
+  },
+  {
+    "module_key": "enrollment",
+    "name": "Enrollment",
+    "description": "Student enrollment and promotion",
+    "icon": "UserPlus",
+    "dependencies": [
+      "students",
+      "classes"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 8
+  },
+  {
+    "module_key": "attendance",
+    "name": "Attendance",
+    "description": "Daily attendance tracking",
+    "icon": "CalendarCheck",
+    "dependencies": [
+      "students",
+      "classes"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 9
+  },
+  {
+    "module_key": "tests",
+    "name": "Tests",
+    "description": "Test management and marks",
+    "icon": "FileText",
+    "dependencies": [
+      "students",
+      "subjects"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 10
+  },
+  {
+    "module_key": "exams",
+    "name": "Exams",
+    "description": "Examination management",
+    "icon": "ClipboardList",
+    "dependencies": [
+      "students",
+      "subjects"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 11
+  },
+  {
+    "module_key": "marks",
+    "name": "Marks",
+    "description": "Marks entry and management",
+    "icon": "PenLine",
+    "dependencies": [
+      "students",
+      "subjects"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 12
+  },
+  {
+    "module_key": "results",
+    "name": "Results",
+    "description": "Result compilation and report cards",
+    "icon": "Award",
+    "dependencies": [
+      "students",
+      "subjects",
+      "exams",
+      "marks"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 13
+  },
+  {
+    "module_key": "homework",
+    "name": "Homework",
+    "description": "Homework assignments",
+    "icon": "NotebookPen",
+    "dependencies": [
+      "students",
+      "teachers",
+      "classes",
+      "subjects"
+    ],
+    "is_core": true,
+    "is_enabled": true,
+    "display_order": 14
+  },
+  {
+    "module_key": "notices",
+    "name": "Notices",
+    "description": "School notices and announcements",
+    "icon": "Megaphone",
+    "is_core": true,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 15
+  },
+  {
+    "module_key": "fees",
+    "name": "Fees",
+    "description": "Fee management and payments",
+    "icon": "Wallet",
+    "dependencies": [
+      "students",
+      "enrollment"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 16
+  },
+  {
+    "module_key": "timetable",
+    "name": "Timetable",
+    "description": "Class and teacher timetables",
+    "icon": "Clock",
+    "dependencies": [
+      "classes",
+      "subjects",
+      "teachers"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 17
+  },
+  {
+    "module_key": "study_materials",
+    "name": "Study Materials",
+    "description": "Notes, PDFs and resources",
+    "icon": "FolderOpen",
+    "dependencies": [
+      "classes",
+      "subjects"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 18
+  },
+  {
+    "module_key": "documents",
+    "name": "Documents",
+    "description": "Document management",
+    "icon": "Files",
+    "is_core": false,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 19
+  },
+  {
+    "module_key": "certificates",
+    "name": "Certificates",
+    "description": "Certificate generation",
+    "icon": "ScrollText",
+    "dependencies": [
+      "students"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 20
+  },
+  {
+    "module_key": "admissions",
+    "name": "Admissions",
+    "description": "Admission applications",
+    "icon": "ClipboardPlus",
+    "is_core": false,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 21
+  },
+  {
+    "module_key": "library",
+    "name": "Library",
+    "description": "Library management",
+    "icon": "Library",
+    "dependencies": [
+      "students"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 22
+  },
+  {
+    "module_key": "transport",
+    "name": "Transport",
+    "description": "Transport routes and vehicles",
+    "icon": "Bus",
+    "dependencies": [
+      "students"
+    ],
+    "is_core": false,
+    "is_enabled": true,
+    "display_order": 23
+  },
+  {
+    "module_key": "staff_leave",
+    "name": "Staff Leave",
+    "description": "Leave management",
+    "icon": "CalendarOff",
+    "is_core": false,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 24
+  },
+  {
+    "module_key": "reports",
+    "name": "Reports",
+    "description": "Advanced reports and analytics",
+    "icon": "BarChart3",
+    "is_core": false,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 25
+  },
+  {
+    "module_key": "settings",
+    "name": "Settings",
+    "description": "School configuration",
+    "icon": "Settings",
+    "is_core": false,
+    "is_enabled": true,
+    "dependencies": [],
+    "display_order": 26
+  }
+]

@@ -1,0 +1,26 @@
+name: SchoolERP checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run coverage
+      - run: npm run build
+      - name: Verify production assets
+        run: |
+          grep -q 'index.html' dist/sw.js
+          if grep -El 'usr-teacher-1|Sunrise Academy|admin123' dist/assets/*.js; then
+            exit 1
+          fi
+      - run: npm run audit:static && npm run audit:parent-backend && npm run audit:ai && npm run audit:syntax
+      - run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-client gnupg
+      - run: npm run db:test

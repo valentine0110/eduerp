@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import process from 'node:process';
+const checks = [];
+const edge = fs.readFileSync('supabase/functions/school-ai/index.ts', 'utf8');
+const sql = fs.readFileSync('supabase/migrations/20261022_000006_school_ai.sql', 'utf8');
+const page = fs.readFileSync('src/modules/ai/AiAssistantPage.tsx', 'utf8');
+const app = fs.readFileSync('src/App.tsx', 'utf8');
+const sidebar = fs.readFileSync('src/components/Sidebar.tsx', 'utf8');
+function check(name, condition, detail) { checks.push({ name, pass: Boolean(condition), detail }); }
+check('Active administrator authorization', /auth\.getUser\(token\)/.test(edge) && /profile\.role !== 'admin'/.test(edge) && /!profile\?\.is_active/.test(edge), 'Edge Function independently validates the access token and active admin profile.');
+check('Encrypted provider credentials', /AES-GCM/.test(edge) && /AI_CONFIG_ENCRYPTION_KEY/.test(edge) && /key_ciphertext/.test(sql), 'Provider keys are encrypted server-side and only ciphertext is stored.');
+check('No direct client access to secret tables', /revoke all on table public\.school_ai_config from anon, authenticated/i.test(sql) && /revoke all on table public\.school_ai_usage from anon, authenticated/i.test(sql), 'Anon and authenticated roles have no direct table privileges.');
+check('Provider allowlist and model validation', /ALLOWED_PROVIDERS/.test(edge) && /validModel\(provider, model\)/.test(edge), 'Provider names and model prefixes are validated.');
+check('Bounded request and prompt length', /MAX_BODY_BYTES/.test(edge) && /MAX_MESSAGE_CHARS/.test(edge), 'Request and message size limits are enforced server-side.');
+check('Atomic server-side usage limit', /Hourly AI limit reached/.test(edge) && /school_ai_reserve_request/.test(edge) && /pg_advisory_xact_lock/.test(sql), 'Per-user hourly quota is reserved atomically in PostgreSQL to avoid concurrent-request bypass.');
+check('No database tools or write actions exposed to model', /You have no tools and cannot change records/.test(edge) && /Never claim to have created students/.test(edge), 'Model receives no database tool definitions; writes are explicitly disabled.');
+check('Aggregate-only data context', /aggregateContext/.test(edge) && /attendanceRecordCountsByStatus/.test(edge) && /subjectPerformanceByClass/.test(edge) && !/select\('first_name, last_name/.test(edge), 'Only aggregate metrics and subject-level summaries are assembled for provider context.');
+check('Usage log excludes prompt content', /Minimal AI usage audit; deliberately excludes prompt and response contents/.test(sql) && !/message: message/.test(edge), 'Usage logging does not persist raw prompts or answers.');
+check('Admin-only frontend route and navigation', /path="ai-assistant" element=\{<ModuleRoute moduleKey="settings" roles=\{\['admin'\]\}/.test(app) && /path: '\/app\/ai-assistant'.*roles: \['admin'\]/.test(sidebar), 'Route and sidebar restrict the assistant to administrators; Edge Function repeats the check.');
+check('Secret is not stored in browser storage', /functions\.invoke\('school-ai'/.test(page) && !/localStorage\.(setItem|getItem).*apiKey/i.test(page), 'Frontend sends keys to the Edge Function and does not persist them in browser storage.');
+check('CORS has no wildcard fallback', !/Access-Control-Allow-Origin['"]:\s*['"]\*['"]/.test(edge) && /AI_ALLOWED_ORIGIN/.test(edge), 'Configure the permitted portal origin explicitly.');
+for (const item of checks) console.log(`${item.pass ? 'PASS' : 'FAIL'} ${item.name} — ${item.detail}`);
+console.log(`\n${checks.filter((item) => item.pass).length}/${checks.length} AI static checks passed.`);
+if (checks.some((item) => !item.pass)) process.exit(1);

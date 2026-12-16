@@ -1,0 +1,16 @@
+{
+  "schoolName": "Example School",
+  "schoolCode": "EXAMPLE",
+  "adminName": "School Administrator",
+  "adminEmail": "admin@example.edu",
+  "adminUserId": "00000000-0000-0000-0000-000000000001",
+  "email": "office@example.edu",
+  "phone": "+91 90000 00000",
+  "address": "Replace with the school address",
+  "country": "India",
+  "primaryColor": "#0f766e",
+  "currencySymbol": "₹",
+  "currencyCode": "INR",
+  "academicYear": { "name": "2026–2027", "startDate": "2026-04-01", "endDate": "2027-03-31" },
+  "enabledModules": ["fees", "timetable", "admissions", "reports", "study_materials", "staff_leave"]
+}

@@ -1,0 +1,572 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Explicit dark theme palette. New installations default to the light workspace. */
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 45% 7.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 45% 8.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 173 80% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 30% 13%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 224 25% 12%;
+    --muted-foreground: 218 18% 74%;
+    --accent: 224 35% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 25% 18%;
+    --input: 224 25% 18%;
+    --ring: 173 80% 38%;
+    --radius: 1rem;
+
+    --sidebar-background: 225 60% 5%;
+    --sidebar-foreground: 215 25% 92%;
+    --sidebar-primary: 173 80% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 35% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 224 25% 16%;
+    --sidebar-ring: 173 80% 38%;
+  }
+
+  .light {
+    /* Calm, high-contrast campus workspace: porcelain canvas + deep teal accent. */
+    --background: 210 33% 98%;
+    --foreground: 222 42% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 42% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 42% 13%;
+    --primary: 173 80% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 174 35% 93%;
+    --secondary-foreground: 222 42% 16%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 174 35% 93%;
+    --accent-foreground: 222 42% 16%;
+    --destructive: 0 72% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 23% 88%;
+    --input: 214 23% 84%;
+    --ring: 173 80% 30%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 42% 16%;
+    --sidebar-primary: 173 80% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 35% 94%;
+    --sidebar-accent-foreground: 222 42% 16%;
+    --sidebar-border: 214 23% 90%;
+    --sidebar-ring: 173 80% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/25 selection:text-primary;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+  }
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  table {
+    width: 100%;
+  }
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    max-width: 100%;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shared surfaces: light depth, calm borders, and no layout-shifting hover effects. */
+.glass-panel {
+  background: hsl(var(--card) / 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 8px 24px -20px rgba(15, 23, 42, 0.34);
+  border-radius: 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.22);
+  border-radius: 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card:hover,
+.light .glass-card:hover {
+  border-color: hsl(var(--primary) / 0.42);
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.28);
+}
+
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #0f766e, #0891b2, #34d399, #0f766e);
+  background-size: 300% 300%;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.glow-border:hover::after {
+  opacity: 0.4;
+}
+
+.mesh-gradient {
+  background-image:
+    radial-gradient(at 15% 15%, hsla(173, 80%, 38%, 0.14) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, hsla(190, 80%, 42%, 0.10) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, hsla(152, 60%, 45%, 0.08) 0px, transparent 50%);
+}
+
+.light .mesh-gradient {
+  background-image:
+    radial-gradient(at 15% 15%, hsla(173, 80%, 38%, 0.08) 0px, transparent 55%),
+    radial-gradient(at 85% 10%, hsla(190, 80%, 42%, 0.05) 0px, transparent 55%),
+    radial-gradient(at 50% 90%, hsla(152, 60%, 45%, 0.04) 0px, transparent 55%);
+}
+
+.gradient-text-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hero copy sits on a dark surface where this helper is used. */
+.hero-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .gradient-text-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cyan-gradient-text {
+  background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.emerald-gradient-text {
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 50%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.aesthetic-card {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.24);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.aesthetic-card:hover,
+.light .aesthetic-card:hover {
+  border-color: hsl(var(--primary) / 0.42);
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.28);
+}
+
+/* Compact, list-style honours cards on phones. The detailed podium returns on tablet and desktop. */
+@media (max-width: 639px) {
+  .podium-card {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    align-items: center;
+    padding: 0.9rem !important;
+    text-align: left;
+  }
+
+  .podium-card .podium-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0;
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .podium-card .podium-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+    margin: 0 !important;
+  }
+
+  .podium-card .podium-avatar > img,
+  .podium-card .podium-avatar > div:first-child {
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  .podium-card .podium-name {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .podium-card .podium-meta {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .podium-card .podium-score {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1;
+    text-align: right;
+  }
+
+  .podium-card .podium-attendance {
+    grid-column: 3;
+    grid-row: 3;
+    margin: 0;
+    font-size: 0.62rem;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .podium-card .podium-button {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    width: 100%;
+    margin: 0.55rem 0 0 !important;
+  }
+}
+
+/* Watermark Seal Effect for Official Scorecards */
+.watermark-seal {
+  position: relative;
+  border: 2px dashed rgba(217, 119, 6, 0.4);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth Interactive Scale */
+.press-scale {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+/* Shimmer Loading & Pill highlight */
+.shimmer-badge {
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Ultra-Clean Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.28);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.55);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 9mm 12mm;
+  }
+
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 234 85% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 30% 95%;
+    --muted-foreground: 215 18% 35%;
+    --accent: 215 28% 92%;
+    --accent-foreground: 222 47% 11%;
+    --border: 214 24% 76%;
+    --input: 214 24% 76%;
+  }
+
+  html,
+  body,
+  #root {
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body {
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-layout,
+  .app-content,
+  .app-workspace {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .report-card-document {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  .report-card-keep-together,
+  .report-card-exam,
+  .report-card-faculty-notes,
+  .report-card-signatures {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .report-card-ledger-heading {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  .report-card-document .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .report-card-document table {
+    width: 100% !important;
+  }
+
+  .report-card-document thead {
+    display: table-header-group;
+  }
+
+  .report-card-document tr {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .report-card-document .line-clamp-2 {
+    overflow: visible !important;
+    -webkit-line-clamp: unset;
+  }
+}
+
+
+/* Global polish shared by module pages. */
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid hsl(var(--ring) / 0.55);
+  outline-offset: 2px;
+}
+
+::selection { background: hsl(var(--primary) / 0.18); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* User-controlled density and accessible motion preferences. The settings service
+   adjusts the root rem scale so spacing and typography stay proportional. */
+html[data-density='compact'] .app-workspace {
+  scroll-padding-block: 0.75rem;
+}
+
+html[data-density='compact'] .app-workspace .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+html[data-density='compact'] .app-workspace .gap-4 { gap: 0.75rem; }
+html[data-density='compact'] .app-workspace .gap-5 { gap: 0.875rem; }
+html[data-density='compact'] .app-workspace .gap-6 { gap: 1rem; }
+html[data-density='compact'] .app-workspace .p-4 { padding: 0.8rem; }
+html[data-density='compact'] .app-workspace .p-5 { padding: 1rem; }
+html[data-density='compact'] .app-workspace .p-6 { padding: 1.25rem; }
+
+html[data-density='spacious'] .app-workspace {
+  scroll-padding-block: 1.5rem;
+}
+
+html[data-density='spacious'] .app-workspace .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.75rem;
+}
+
+html[data-density='spacious'] .app-workspace .gap-4 { gap: 1.25rem; }
+html[data-density='spacious'] .app-workspace .gap-5 { gap: 1.5rem; }
+html[data-density='spacious'] .app-workspace .gap-6 { gap: 1.75rem; }
+html[data-density='spacious'] .app-workspace .p-4 { padding: 1.1rem; }
+html[data-density='spacious'] .app-workspace .p-5 { padding: 1.5rem; }
+html[data-density='spacious'] .app-workspace .p-6 { padding: 1.75rem; }
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Shared workspace surfaces: restrained contrast, readable density, clear focus. */
+@layer components {
+  .workspace-panel {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow: 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  }
+  .workspace-button {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  .workspace-icon {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary;
+  }
+  .workspace-icon.blue { @apply bg-blue-500/10 text-blue-600 dark:text-blue-400; }
+  .workspace-icon.violet { @apply bg-violet-500/10 text-violet-600 dark:text-violet-400; }
+  .workspace-icon.amber { @apply bg-amber-500/10 text-amber-700 dark:text-amber-400; }
+  .workspace-icon.rose { @apply bg-rose-500/10 text-rose-600 dark:text-rose-400; }
+}
+.app-layout :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.app-layout nav { scrollbar-width: thin; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media screen {
+  .app-workspace table { font-variant-numeric: tabular-nums; }
+  .app-workspace thead th {
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    font-size: .75rem;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+  }
+  .app-workspace tbody tr:hover { background-color: hsl(var(--primary) / .04); }
+  .app-workspace tbody td { vertical-align: middle; }
+  .app-workspace :is(input, select, textarea):disabled { cursor: not-allowed; }
+  .dark .app-layout .text-primary { color: color-mix(in srgb, hsl(var(--primary)), white 48%); }
+}
+@media screen and (max-width: 639px) {
+  .app-workspace :is(input, select, textarea), [role=dialog] :is(input, select, textarea) { font-size: 16px; }
+  .app-workspace button:not([role=switch]):not([role=checkbox]) { min-height: 36px; }
+  .app-workspace [role=tablist] { max-width: 100%; overflow-x: auto; }
+}
